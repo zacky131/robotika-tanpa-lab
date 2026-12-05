@@ -1,0 +1,16 @@
+# Latihan 03 — TITIK AWAL: parameter untuk lomba.launch.py.
+# Kunci "/kura_cepat/server_pergi" = node server_pergi di namespace /kura_cepat.
+# Kunci "/**/server_pergi" = node server_pergi di namespace mana pun.
+
+/kura_cepat/server_pergi:
+  ros__parameters:
+    kecepatan_maks: 3.0
+    kecepatan_belok_maks: 3.0
+
+# TODO 1: buat /kura_lambat/server_pergi dengan kecepatan_maks dan
+#         kecepatan_belok_maks 1.0
+
+# TODO 2: dengan kunci /**/penjaga_arena, atur titik awal kedua kura-kura ke (2.0, 2.0)
+
+# TODO 3 (bebas): beri warna latar berbeda untuk tiap turtlesim
+#         (parameter background_r, background_g, background_b, 0-255)

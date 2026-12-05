@@ -27,7 +27,6 @@ course/        Materi kursus: silabus, modul, latihan, kode
 latex/         Template LaTeX bersama (rtl.cls) — dipakai semua dokumen
 pdf/           Hasil build PDF (dibuat otomatis, jangan diedit manual)
 scripts/       Skrip build
-web/           Situs web interaktif dua bahasa (Astro) — lihat web/README.md
 ```
 
 ## Membangun PDF
@@ -56,8 +55,15 @@ Dokumen baru cukup diawali:
 
 ## Materi lengkap
 
-Modul 3–11, proyek akhir "Robot Kurir Kampus", dan materi bootcamp tersedia untuk
-peserta terdaftar. Hubungi kontak di bawah untuk info pendaftaran.
+Semua modul bisa dibaca di situs **Lemurion Edubot**: https://lemurion-edubot.pages.dev
+
+- Modul 0–2: terbuka tanpa akun.
+- Modul 3–11 dan proyek akhir "Robot Kurir Kampus": **gratis**, cukup daftar akun.
+- Kode semua modul (paket `rtl_*`) dan berkas awal latihan ada di repo ini (`course/kode/`,
+  `course/latihan/`), lisensi MIT.
+
+Bootcamp tim robot dan pendampingan sekolah adalah layanan berbayar; webinar gratis
+diumumkan sesekali.
 
 ## Lisensi
 
@@ -65,4 +71,4 @@ Kode: MIT (`LICENSE`). Materi pelajaran dan PDF: CC BY-NC 4.0 (`LICENSE-CONTENT.
 
 ## Kontak
 
-zacky131@users.noreply.github.com
+LinkedIn: https://www.linkedin.com/in/muhammad-zacky-asyari/

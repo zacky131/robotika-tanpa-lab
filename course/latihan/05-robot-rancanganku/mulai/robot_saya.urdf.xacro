@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!--
+  robot_saya — robot beroda diferensial RANCANGANMU SENDIRI (Latihan 05).
+
+  1. Ganti semua angka di bagian "Ukuran" dengan rancanganmu (jangan menyalin rtl_robot).
+  2. Lengkapi setiap TODO sampai uji `test_urdf.py` lulus (lihat README latihan).
+
+  Rantai frame yang diminta:
+     base_footprint (di lantai) -> base_link (setinggi poros roda)
+       -> roda_kiri / roda_kanan / roda bebas (caster)
+       -> lidar_link, camera_link -> camera_optical_link, imu_link
+-->
+<robot name="robot_saya" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="inersia.xacro"/>
+
+  <!-- ===== Ukuran (meter, kilogram) — RANCANG SENDIRI, maksimum 40 x 40 cm ===== -->
+  <xacro:property name="badan_x" value="0.20"/>
+  <xacro:property name="badan_y" value="0.16"/>
+  <xacro:property name="badan_z" value="0.06"/>
+  <xacro:property name="badan_massa" value="1.0"/>
+  <xacro:property name="badan_z_pusat" value="0.03"/>   <!-- pusat badan di atas poros roda -->
+
+  <xacro:property name="roda_r" value="0.04"/>
+  <xacro:property name="roda_tebal" value="0.025"/>
+  <xacro:property name="roda_massa" value="0.1"/>
+  <xacro:property name="roda_y" value="0.10"/>          <!-- jarak antar-roda = 2 x roda_y -->
+
+  <xacro:property name="caster_r" value="0.02"/>
+  <xacro:property name="caster_x" value="-0.07"/>       <!-- satu roda bebas di belakang -->
+
+  <!-- ===== Badan ===== -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <!-- TODO 1: base_link setinggi poros roda. Berapa tingginya dari lantai? -->
+    <origin xyz="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 ${badan_z_pusat}"/>
+      <geometry><box size="${badan_x} ${badan_y} ${badan_z}"/></geometry>
+      <material name="hijau"><color rgba="0.2 0.7 0.3 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${badan_z_pusat}"/>
+      <geometry><box size="${badan_x} ${badan_y} ${badan_z}"/></geometry>
+    </collision>
+    <xacro:inersia_kotak massa="${badan_massa}" x="${badan_x}" y="${badan_y}" z="${badan_z}">
+      <origin xyz="0 0 ${badan_z_pusat}"/>
+    </xacro:inersia_kotak>
+  </link>
+
+  <!-- ===== Roda penggerak ===== -->
+  <xacro:macro name="roda" params="nama y">
+    <link name="roda_${nama}">
+      <!-- Silinder URDF berdiri tegak (sumbu z). Diputar -90° terhadap x agar sumbunya searah y. -->
+      <visual>
+        <origin rpy="${-pi/2} 0 0"/>
+        <geometry><cylinder radius="${roda_r}" length="${roda_tebal}"/></geometry>
+        <material name="hitam"><color rgba="0.1 0.1 0.1 1"/></material>
+      </visual>
+      <collision>
+        <origin rpy="${-pi/2} 0 0"/>
+        <geometry><cylinder radius="${roda_r}" length="${roda_tebal}"/></geometry>
+      </collision>
+      <xacro:inersia_silinder massa="${roda_massa}" r="${roda_r}" tinggi="${roda_tebal}">
+        <origin rpy="${-pi/2} 0 0"/>
+      </xacro:inersia_silinder>
+    </link>
+    <!-- TODO 2: sendi roda. Tipe apa agar roda bisa berputar terus tanpa batas?
+         Di mana letaknya (pakai parameter makro `y`)? Sumbu putarnya ke arah mana? -->
+    <joint name="roda_${nama}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="roda_${nama}"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:roda nama="kiri" y="${roda_y}"/>
+  <!-- TODO 3: panggil makro untuk roda kanan -->
+
+  <!-- ===== Roda bebas (caster) ===== -->
+  <link name="caster">
+    <visual>
+      <geometry><sphere radius="${caster_r}"/></geometry>
+      <material name="abu"><color rgba="0.6 0.6 0.6 1"/></material>
+    </visual>
+    <collision>
+      <geometry><sphere radius="${caster_r}"/></geometry>
+    </collision>
+    <xacro:inersia_bola massa="0.02" r="${caster_r}">
+      <origin xyz="0 0 0"/>
+    </xacro:inersia_bola>
+  </link>
+
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster"/>
+    <!-- TODO 4: bagian bawah bola harus tepat menyentuh lantai. Ingat: z diukur dari poros roda. -->
+    <origin xyz="${caster_x} 0 0"/>
+  </joint>
+
+  <!-- ===== Sensor ===== -->
+  <!-- TODO 5: lidar_link (silinder kecil) di atas badan, dengan joint `lidar_joint`.
+       Beri <visual>, <collision>, dan <xacro:inersia_silinder>. -->
+
+  <!-- TODO 6: camera_link (kotak kecil) di depan badan, dengan joint `camera_joint`. -->
+
+  <!-- TODO 7: camera_optical_link (tanpa visual) anak dari camera_link.
+       Konvensi kamera: z ke depan, x ke kanan, y ke bawah. Cari rpy yang tepat. -->
+
+  <!-- TODO 8: imu_link (tanpa visual) di tengah badan, dengan joint `imu_joint`. -->
+
+</robot>

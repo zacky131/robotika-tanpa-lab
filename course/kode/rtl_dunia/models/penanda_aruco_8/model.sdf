@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="penanda_aruco_8">
+    <static>true</static>
+    <link name="link">
+      <visual name="penanda">
+        <pose>0.006 0 0 0 0 0</pose>
+        <geometry>
+          <plane><normal>1 0 0</normal><size>0.26 0.26</size></plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr><metal>
+            <albedo_map>model://penanda_aruco_8/materials/textures/aruco_8.png</albedo_map>
+            <roughness>1.0</roughness><metalness>0.0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <visual name="papan">
+        <geometry><box><size>0.01 0.28 0.28</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular></material>
+      </visual>
+      <collision name="c">
+        <geometry><box><size>0.01 0.28 0.28</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

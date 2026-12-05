@@ -82,7 +82,7 @@
 \newcommand{\@doctype}{Lab Robotika Tanpa Lab}
 \newcommand{\doctype}[1]{\renewcommand{\@doctype}{#1}}
 \newcommand{\brand}{Lab Robotika Tanpa Lab}
-\newcommand{\contactline}{Muhammad Zacky Asy'ari \,·\, zacky131@users.noreply.github.com \,·\, github.com/zacky131/robotika-tanpa-lab}
+\newcommand{\contactline}{Muhammad Zacky Asy'ari \,·\, linkedin.com/in/muhammad-zacky-asyari \,·\, github.com/zacky131/robotika-tanpa-lab}
 
 % ---------- Header & footer ----------
 \pagestyle{fancy}

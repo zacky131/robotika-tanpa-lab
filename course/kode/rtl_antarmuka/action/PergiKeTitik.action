@@ -1,0 +1,16 @@
+# Aksi: pergi ke sebuah titik (x, y) di bidang datar.
+# Dipakai di Modul 3 (turtlesim) dan nanti oleh robot rtl_robot.
+
+# ----- Goal: titik tujuan (meter, atau satuan turtlesim) -----
+float64 x
+float64 y
+---
+# ----- Result: dikirim sekali, saat aksi berakhir -----
+bool sukses             # true jika sampai dalam toleransi
+float64 galat_akhir     # jarak ke titik tujuan saat berhenti
+float64 waktu_tempuh    # detik
+string pesan            # keterangan singkat, mis. "sampai" atau "batas waktu habis"
+---
+# ----- Feedback: dikirim berulang selama aksi berjalan -----
+float64 jarak_tersisa
+float64 progres         # 0-100 persen

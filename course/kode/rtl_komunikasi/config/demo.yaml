@@ -1,0 +1,16 @@
+# Parameter untuk demo.launch.py.
+# Kunci "/**/nama_node" berarti: node bernama itu, di namespace mana pun.
+/**/turtlesim:
+  ros__parameters:
+    background_r: 20
+    background_g: 60
+    background_b: 90
+
+/**/pencatat_jarak:
+  ros__parameters:
+    periode_lapor: 5.0
+
+/**/server_putar:
+  ros__parameters:
+    kecepatan_belok_maks: 0.8
+    toleransi: 0.01

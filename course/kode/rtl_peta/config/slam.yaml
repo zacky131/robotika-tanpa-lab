@@ -1,0 +1,28 @@
+# slam_toolbox (mode online async) untuk rtl_robot dan robot_saya — Modul 9.
+# Hanya parameter yang dibahas di modul; sisanya memakai nilai bawaan slam_toolbox.
+slam_toolbox:
+  ros__parameters:
+    mode: mapping                    # mapping = membuat peta; localization = memakai peta lama
+
+    # Frame dan topic (nama standar ROS, cocok dengan robot kita)
+    map_frame: map
+    odom_frame: odom
+    base_frame: base_footprint
+    scan_topic: /scan
+    transform_publish_period: 0.02   # s: seberapa sering TF map -> odom dikirim
+
+    # Peta
+    resolution: 0.05                 # m per sel (5 cm)
+    map_update_interval: 2.0         # s: seberapa sering /map dikirim ulang
+    min_laser_range: 0.12            # m: range_min LiDAR kita
+    max_laser_range: 8.0             # m: range_max LiDAR kita
+
+    # Kapan scan baru dipakai: setelah robot bergeser/berputar sejauh ini
+    minimum_travel_distance: 0.5     # m
+    minimum_travel_heading: 0.5      # rad
+    minimum_time_interval: 0.5       # s
+
+    # Mencocokkan scan (scan matching) dan menutup putaran (loop closure)
+    use_scan_matching: true
+    do_loop_closing: true
+    loop_search_maximum_distance: 3.0   # m: seberapa jauh mencari tempat yang pernah dikunjungi

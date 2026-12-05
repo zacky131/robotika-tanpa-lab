@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!--
+  ruang_saya — dunia Gazebo RANCANGANMU SENDIRI (Latihan 06).
+  Gambar denahnya dulu di kertas, lalu lengkapi TODO 1-4.
+  Robot muncul di (0, 0) menghadap +x: jangan taruh apa pun dalam jarak 0,4 m dari titik itu.
+  Satuan: meter.
+-->
+<sdf version="1.10">
+  <world name="ruang_saya">
+
+    <!-- Langkah fisika 4 ms: cukup akurat untuk robot beroda, ringan untuk laptop -->
+    <physics name="4ms" type="ignored">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Sistem (plugin) dunia: tanpa ini tidak ada fisika, sensor, atau IMU -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <!-- TODO 1: tanpa sistem ini, sensor IMU robot tidak mengirim apa pun. Tambahkan. -->
+
+    <scene>
+      <ambient>0.8 0.8 0.8 1</ambient>
+      <background>0.75 0.85 0.95 1</background>
+      <grid>false</grid>
+    </scene>
+
+    <light type="directional" name="matahari">
+      <cast_shadows>true</cast_shadows>    <!-- TODO 2: bayangan berat untuk laptop; matikan -->
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.4 -0.85</direction>
+    </light>
+
+    <model name="lantai">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry></collision>
+        <visual name="v">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dinding: kotak tipis 0,1 m, tinggi 0,5 m. <pose> = pusat kotak: x y z roll pitch yaw -->
+    <model name="dinding">
+      <static>true</static>
+      <!-- TODO 3: dinding lainnya, sampai ruangan tertutup. Tambahkan juga sekat dengan pintu
+           yang cukup lebar untuk robotmu. Contoh: dinding utara di bawah ini. -->
+      <link name="utara">
+        <pose>0 2.0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>5.1 0.1 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>5.1 0.1 0.5</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="rintangan">
+      <static>true</static>
+      <!-- TODO 4: minimal dua rintangan (kotak dan silinder) -->
+    </model>
+
+    <!-- Model siap pakai dari paket rtl_dunia (dicari lewat GZ_SIM_RESOURCE_PATH) -->
+    <include>
+      <uri>model://bola_merah</uri>
+      <pose>1.8 1.2 0 0 0 0</pose>
+    </include>
+
+  </world>
+</sdf>

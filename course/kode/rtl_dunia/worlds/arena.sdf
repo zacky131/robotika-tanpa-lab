@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<!-- DIBUAT OTOMATIS oleh scripts/buat_dunia.py — jangan diedit manual. -->
+<sdf version="1.10">
+  <world name="arena">
+    <!-- Langkah fisika 4 ms: cukup akurat untuk robot beroda dan ringan untuk laptop. -->
+    <physics name="4ms" type="ignored">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <scene>
+      <ambient>0.8 0.8 0.8 1</ambient>
+      <background>0.75 0.85 0.95 1</background>
+      <grid>false</grid>
+    </scene>
+
+    <light type="directional" name="matahari">
+      <!-- Bayangan dimatikan: jauh lebih ringan untuk kartu grafis laptop. -->
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.4 -0.85</direction>
+    </light>
+
+    <model name="lantai">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>60 60</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>60 60</size></plane></geometry><material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+
+    <model name="dinding_arena">
+      <static>true</static>
+      <link name="utara">
+        <pose>0.000 3.000 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>6.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="selatan">
+        <pose>0.000 -3.000 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>6.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="barat">
+        <pose>-3.000 0.000 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>6.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="timur">
+        <pose>3.000 0.000 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>6.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="rintangan">
+      <static>true</static>
+      <link name="kotak_1">
+        <pose>1.200 -1.200 0.200 0 0 0.3000</pose>
+        <collision name="c"><geometry><box><size>0.400 0.400 0.400</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.400 0.400 0.400</size></box></geometry><material><ambient>0.8 0.55 0.3 1</ambient><diffuse>0.8 0.55 0.3 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="kotak_2">
+        <pose>-1.300 1.400 0.200 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>0.600 0.400 0.400</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.600 0.400 0.400</size></box></geometry><material><ambient>0.8 0.55 0.3 1</ambient><diffuse>0.8 0.55 0.3 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="tiang">
+        <pose>-1.000 -1.500 0.300 0 0 0</pose>
+        <collision name="c"><geometry><cylinder><radius>0.15</radius><length>0.6</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.15</radius><length>0.6</length></cylinder></geometry><material><ambient>0.3 0.45 0.7 1</ambient><diffuse>0.3 0.45 0.7 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://bola_merah</uri>
+      <name>bola_merah</name>
+      <pose>1.500 1.000 0.000 0 0 0.0000</pose>
+    </include>
+    <include>
+      <uri>model://penanda_aruco_0</uri>
+      <name>aruco_0</name>
+      <pose>2.940 0.000 0.250 0 0 3.1416</pose>
+    </include>
+    <include>
+      <uri>model://penanda_aruco_1</uri>
+      <name>aruco_1</name>
+      <pose>1.000 2.940 0.250 0 0 -1.5708</pose>
+    </include>
+    <include>
+      <uri>model://penanda_aruco_2</uri>
+      <name>aruco_2</name>
+      <pose>-2.940 -0.300 0.250 0 0 0.0000</pose>
+    </include>
+    <include>
+      <uri>model://penanda_aruco_3</uri>
+      <name>aruco_3</name>
+      <pose>0.500 -2.940 0.250 0 0 1.5708</pose>
+    </include>
+  </world>
+</sdf>

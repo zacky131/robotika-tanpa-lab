@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- Makro inersia untuk bentuk dasar. Rumus: momen inersia benda pejal homogen. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="inersia_kotak" params="massa x y z *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${massa}"/>
+      <inertia ixx="${massa * (y*y + z*z) / 12}" ixy="0" ixz="0"
+               iyy="${massa * (x*x + z*z) / 12}" iyz="0"
+               izz="${massa * (x*x + y*y) / 12}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Silinder dengan sumbu z (sebelum diputar oleh origin). -->
+  <xacro:macro name="inersia_silinder" params="massa r tinggi *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${massa}"/>
+      <inertia ixx="${massa * (3*r*r + tinggi*tinggi) / 12}" ixy="0" ixz="0"
+               iyy="${massa * (3*r*r + tinggi*tinggi) / 12}" iyz="0"
+               izz="${massa * r * r / 2}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inersia_bola" params="massa r *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${massa}"/>
+      <inertia ixx="${2 * massa * r * r / 5}" ixy="0" ixz="0"
+               iyy="${2 * massa * r * r / 5}" iyz="0"
+               izz="${2 * massa * r * r / 5}"/>
+    </inertial>
+  </xacro:macro>
+
+</robot>

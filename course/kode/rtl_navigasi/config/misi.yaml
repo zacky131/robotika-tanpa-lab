@@ -1,0 +1,25 @@
+# Misi gudang (Modul 10): lima titik berurutan, mulai dari (0, 0) menghadap timur.
+# Koordinat di frame map = koordinat dunia gudang (peta dibuat dari pose awal (0, 0, 0)).
+# Dipakai oleh patroli-mu (--params-file), wasit, dan pengganggu (misi.launch.py).
+
+patroli:
+  ros__parameters:
+    # x, y, yaw (rad) untuk setiap titik, berurutan
+    titik: [5.75, -1.3, 1.5708,
+            11.0, 1.0, 1.5708,
+            5.75, 3.9, 3.1416,
+            -1.0, 3.0, -1.5708,
+            -1.0, -3.0, -1.5708]
+
+wasit:
+  ros__parameters:
+    titik_periksa: [5.75, -1.3, 11.0, 1.0, 5.75, 3.9, -1.0, 3.0, -1.0, -3.0]
+    radius_periksa: 0.35
+
+pengganggu:
+  ros__parameters:
+    dunia: gudang
+    # "picu_x,picu_y,radius,model,x,y": saat robot masuk lingkaran picu, model muncul di (x, y)
+    kejadian: ["0.8,-0.8,0.8,palet,3.5,-1.3",      # lorong selatan tertutup palet
+               "11.0,1.0,0.6,orang,8.0,1.3",       # orang berdiri di lorong tengah
+               "-1.0,3.0,0.6,troli,-1.0,0.0"]      # troli di lorong barat

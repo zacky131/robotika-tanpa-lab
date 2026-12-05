@@ -1,0 +1,34 @@
+# Jembatan ros_gz_bridge robot_saya: topic Gazebo <-> topic ROS 2.
+# GZ_TO_ROS = data dari simulator (sensor, odometri); ROS_TO_GZ = perintah ke simulator.
+# Perintah gerak masuk lewat /cmd_vel_aman (keluaran penjaga_gerak), BUKAN /cmd_vel langsung,
+# agar robot berhenti sendiri jika node pengirim perintah mati.
+- ros_topic_name: /clock
+  gz_topic_name: /clock
+  ros_type_name: rosgraph_msgs/msg/Clock
+  gz_type_name: gz.msgs.Clock
+  direction: GZ_TO_ROS
+
+# TODO 1: perintah gerak: ROS /cmd_vel_aman -> Gazebo /cmd_vel (geometry_msgs/msg/Twist <-> gz.msgs.Twist)
+
+- ros_topic_name: /odom
+  gz_topic_name: /odom
+  ros_type_name: nav_msgs/msg/Odometry
+  gz_type_name: gz.msgs.Odometry
+  direction: GZ_TO_ROS
+
+- ros_topic_name: /tf
+  gz_topic_name: /tf
+  ros_type_name: tf2_msgs/msg/TFMessage
+  gz_type_name: gz.msgs.Pose_V
+  direction: GZ_TO_ROS
+
+- ros_topic_name: /scan
+  gz_topic_name: /scan
+  ros_type_name: sensor_msgs/msg/LaserScan
+  gz_type_name: gz.msgs.LaserScan
+  direction: GZ_TO_ROS
+
+# TODO 2: /joint_states (sensor_msgs/msg/JointState <-> gz.msgs.Model)
+# TODO 3: /imu (sensor_msgs/msg/Imu <-> gz.msgs.IMU)
+# TODO 4: /camera/image_raw (sensor_msgs/msg/Image <-> gz.msgs.Image)
+#         dan /camera/camera_info (sensor_msgs/msg/CameraInfo <-> gz.msgs.CameraInfo)

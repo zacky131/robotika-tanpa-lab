@@ -1,0 +1,226 @@
+<?xml version="1.0"?>
+<!-- DIBUAT OTOMATIS oleh scripts/buat_dunia.py — jangan diedit manual. -->
+<sdf version="1.10">
+  <world name="lorong_kampus">
+    <!-- Langkah fisika 4 ms: cukup akurat untuk robot beroda dan ringan untuk laptop. -->
+    <physics name="4ms" type="ignored">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <scene>
+      <ambient>0.8 0.8 0.8 1</ambient>
+      <background>0.75 0.85 0.95 1</background>
+      <grid>false</grid>
+    </scene>
+
+    <light type="directional" name="matahari">
+      <!-- Bayangan dimatikan: jauh lebih ringan untuk kartu grafis laptop. -->
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.4 -0.85</direction>
+    </light>
+
+    <model name="lantai">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>60 60</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>60 60</size></plane></geometry><material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+
+    <model name="gedung">
+      <static>true</static>
+      <link name="barat">
+        <pose>0.000 0.000 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>10.600 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>10.600 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="timur">
+        <pose>20.000 0.000 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>10.600 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>10.600 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="utara">
+        <pose>10.000 5.250 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>20.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>20.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="selatan">
+        <pose>10.000 -5.250 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>20.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>20.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="lorong_utara_0">
+        <pose>1.750 1.250 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>3.600 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>3.600 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="lorong_utara_1">
+        <pose>7.000 1.250 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>5.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>5.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="lorong_utara_2">
+        <pose>13.000 1.250 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>5.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>5.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="lorong_utara_3">
+        <pose>18.250 1.250 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>3.600 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>3.600 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="lorong_selatan_0">
+        <pose>2.750 -1.250 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>5.600 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>5.600 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="lorong_selatan_1">
+        <pose>10.000 -1.250 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>7.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>7.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="lorong_selatan_2">
+        <pose>17.250 -1.250 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>5.600 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>5.600 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_101_2">
+        <pose>2.000 3.250 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_101_6">
+        <pose>6.000 3.250 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_102_8">
+        <pose>8.000 3.250 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_102_12">
+        <pose>12.000 3.250 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_103_14">
+        <pose>14.000 3.250 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_103_18">
+        <pose>18.000 3.250 0.300 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_104_4">
+        <pose>4.000 -3.250 0.300 0 0 -1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_104_8">
+        <pose>8.000 -3.250 0.300 0 0 -1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_105_12">
+        <pose>12.000 -3.250 0.300 0 0 -1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="sekat_105_16">
+        <pose>16.000 -3.250 0.300 0 0 -1.5708</pose>
+        <collision name="c"><geometry><box><size>4.100 0.100 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.100 0.100 0.600</size></box></geometry><material><ambient>0.9 0.88 0.82 1</ambient><diffuse>0.9 0.88 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="perabot">
+      <static>true</static>
+      <link name="meja_101">
+        <pose>4.000 4.050 0.375 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>1.600 0.800 0.750</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.600 0.800 0.750</size></box></geometry><material><ambient>0.6 0.45 0.3 1</ambient><diffuse>0.6 0.45 0.3 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="meja_102">
+        <pose>10.000 4.050 0.375 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>1.600 0.800 0.750</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.600 0.800 0.750</size></box></geometry><material><ambient>0.6 0.45 0.3 1</ambient><diffuse>0.6 0.45 0.3 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="meja_103">
+        <pose>16.000 4.050 0.375 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>1.600 0.800 0.750</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.600 0.800 0.750</size></box></geometry><material><ambient>0.6 0.45 0.3 1</ambient><diffuse>0.6 0.45 0.3 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="meja_104">
+        <pose>6.000 -4.050 0.375 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>1.600 0.800 0.750</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.600 0.800 0.750</size></box></geometry><material><ambient>0.6 0.45 0.3 1</ambient><diffuse>0.6 0.45 0.3 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="meja_105">
+        <pose>14.000 -4.050 0.375 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>1.600 0.800 0.750</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.600 0.800 0.750</size></box></geometry><material><ambient>0.6 0.45 0.3 1</ambient><diffuse>0.6 0.45 0.3 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="pot_bunga">
+        <pose>19.400 0.800 0.300 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>0.400 0.400 0.600</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.400 0.400 0.600</size></box></geometry><material><ambient>0.2 0.55 0.25 1</ambient><diffuse>0.2 0.55 0.25 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://penanda_aruco_1</uri>
+      <name>aruco_1</name>
+      <pose>4.800 1.190 0.250 0 0 -1.5708</pose>
+    </include>
+    <include>
+      <uri>model://penanda_aruco_2</uri>
+      <name>aruco_2</name>
+      <pose>10.800 1.190 0.250 0 0 -1.5708</pose>
+    </include>
+    <include>
+      <uri>model://penanda_aruco_3</uri>
+      <name>aruco_3</name>
+      <pose>16.800 1.190 0.250 0 0 -1.5708</pose>
+    </include>
+    <include>
+      <uri>model://penanda_aruco_4</uri>
+      <name>aruco_4</name>
+      <pose>6.800 -1.190 0.250 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://penanda_aruco_5</uri>
+      <name>aruco_5</name>
+      <pose>14.800 -1.190 0.250 0 0 1.5708</pose>
+    </include>
+    <model name="orang_1">
+      <static>true</static>
+      <pose>3.000 9.000 0 0 0 0</pose>
+      <link name="l">
+        <pose>0.000 0.000 0.850 0 0 0</pose>
+        <collision name="c"><geometry><cylinder><radius>0.22</radius><length>1.7</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.22</radius><length>1.7</length></cylinder></geometry><material><ambient>0.25 0.3 0.5 1</ambient><diffuse>0.25 0.3 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="orang_2">
+      <static>true</static>
+      <pose>6.000 9.000 0 0 0 0</pose>
+      <link name="l">
+        <pose>0.000 0.000 0.850 0 0 0</pose>
+        <collision name="c"><geometry><cylinder><radius>0.22</radius><length>1.7</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.22</radius><length>1.7</length></cylinder></geometry><material><ambient>0.25 0.3 0.5 1</ambient><diffuse>0.25 0.3 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

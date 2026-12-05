@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<!--
+  rtl_robot — robot beroda diferensial milik kursus Lab Robotika Tanpa Lab.
+  Badan 30 x 24 cm, dua roda penggerak + dua roda bebas (caster), LiDAR 360°,
+  kamera depan, dan IMU. Dipakai dari Modul 5 sampai proyek akhir.
+
+  Rantai frame:  base_footprint (di lantai) -> base_link (setinggi poros roda)
+                 -> roda_kiri / roda_kanan / caster_depan / caster_belakang
+                 -> lidar_link, camera_link -> camera_optical_link, imu_link
+-->
+<robot name="rtl_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="inersia.xacro"/>
+
+  <!-- ===== Ukuran (meter, kilogram) ===== -->
+  <xacro:property name="badan_x" value="0.30"/>
+  <xacro:property name="badan_y" value="0.24"/>
+  <xacro:property name="badan_z" value="0.10"/>
+  <xacro:property name="badan_massa" value="2.0"/>
+  <xacro:property name="badan_z_pusat" value="0.04"/>   <!-- pusat badan di atas poros roda -->
+
+  <xacro:property name="roda_r" value="0.05"/>
+  <xacro:property name="roda_tebal" value="0.03"/>
+  <xacro:property name="roda_massa" value="0.2"/>
+  <xacro:property name="roda_y" value="0.135"/>          <!-- jarak antar-roda = 2 x roda_y = 0.27 -->
+
+  <xacro:property name="caster_r" value="0.025"/>
+  <xacro:property name="caster_x" value="0.11"/>
+
+  <!-- Nama yang dipakai paket lain (topic standar, frame REP-105, link sensor) berbahasa
+       Inggris agar cocok dengan Nav2/slam_toolbox; selebihnya berbahasa Indonesia. -->
+  <xacro:include filename="sensor.xacro"/>
+  <xacro:include filename="gazebo.xacro"/>
+
+  <!-- ===== Badan ===== -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${roda_r}"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 ${badan_z_pusat}"/>
+      <geometry><box size="${badan_x} ${badan_y} ${badan_z}"/></geometry>
+      <material name="oranye"><color rgba="0.95 0.5 0.1 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${badan_z_pusat}"/>
+      <geometry><box size="${badan_x} ${badan_y} ${badan_z}"/></geometry>
+    </collision>
+    <xacro:inersia_kotak massa="${badan_massa}" x="${badan_x}" y="${badan_y}" z="${badan_z}">
+      <origin xyz="0 0 ${badan_z_pusat}"/>
+    </xacro:inersia_kotak>
+  </link>
+
+  <!-- ===== Roda penggerak ===== -->
+  <xacro:macro name="roda" params="nama y">
+    <link name="roda_${nama}">
+      <visual>
+        <origin rpy="${-pi/2} 0 0"/>
+        <geometry><cylinder radius="${roda_r}" length="${roda_tebal}"/></geometry>
+        <material name="hitam"><color rgba="0.1 0.1 0.1 1"/></material>
+      </visual>
+      <collision>
+        <origin rpy="${-pi/2} 0 0"/>
+        <geometry><cylinder radius="${roda_r}" length="${roda_tebal}"/></geometry>
+      </collision>
+      <xacro:inersia_silinder massa="${roda_massa}" r="${roda_r}" tinggi="${roda_tebal}">
+        <origin rpy="${-pi/2} 0 0"/>
+      </xacro:inersia_silinder>
+    </link>
+    <joint name="roda_${nama}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="roda_${nama}"/>
+      <origin xyz="0 ${y} 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:roda nama="kiri" y="${roda_y}"/>
+  <xacro:roda nama="kanan" y="${-roda_y}"/>
+
+  <!-- ===== Roda bebas (caster), dibuat licin di gazebo.xacro ===== -->
+  <xacro:macro name="caster" params="nama x">
+    <link name="caster_${nama}">
+      <visual>
+        <geometry><sphere radius="${caster_r}"/></geometry>
+        <material name="abu"><color rgba="0.6 0.6 0.6 1"/></material>
+      </visual>
+      <collision>
+        <geometry><sphere radius="${caster_r}"/></geometry>
+      </collision>
+      <xacro:inersia_bola massa="0.05" r="${caster_r}">
+        <origin xyz="0 0 0"/>
+      </xacro:inersia_bola>
+    </link>
+    <joint name="caster_${nama}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="caster_${nama}"/>
+      <origin xyz="${x} 0 ${caster_r - roda_r}"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:caster nama="depan" x="${caster_x}"/>
+  <xacro:caster nama="belakang" x="${-caster_x}"/>
+
+</robot>
