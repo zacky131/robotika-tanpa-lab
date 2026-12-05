@@ -55,7 +55,7 @@ Dokumen baru cukup diawali:
 
 ## Materi lengkap
 
-Semua modul bisa dibaca di situs **Lemurion Edubot**: https://lemurion-edubot.pages.dev
+Semua modul bisa dibaca di situs **Lemurion Edubot**: https://lemurion-edubot.web.app
 
 - Modul 0–2: terbuka tanpa akun.
 - Modul 3–11 dan proyek akhir "Robot Kurir Kampus": **gratis**, cukup daftar akun.

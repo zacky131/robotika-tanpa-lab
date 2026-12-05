@@ -2,7 +2,7 @@
 
 Kode untuk semua modul kursus **Lab Robotika Tanpa Lab** (lisensi MIT). Teks pelajaran,
 petunjuk latihan, dan contoh solusi ada di situs **Lemurion Edubot**
-(Modul 0–2 terbuka; Modul 3–11 gratis dengan akun): https://lemurion-edubot.pages.dev
+(Modul 0–2 terbuka; Modul 3–11 gratis dengan akun): https://lemurion-edubot.web.app
 
 | Paket | Dipakai di | Isi |
 |---|---|---|
