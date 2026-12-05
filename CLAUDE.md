@@ -24,3 +24,11 @@ This repo holds the README, syllabus, Modul 0–2 with exercises and solutions,
   (force-push, deleting files).
 - After each deliverable: commit, push, and summarise the change in 1–2 lines.
 - Licenses: MIT for code (`LICENSE`), CC BY-NC 4.0 for lesson text/PDFs (`LICENSE-CONTENT.md`).
+
+## Web (`web/`)
+- Astro 7 static site, bilingual `/id/` + `/en/`. Lesson text is read from `course/` (single
+  source); never copy lesson text into `web/`. Rendering: `web/src/lib/markdown.ts`
+  (own unified pipeline, not Astro's markdown processor).
+- UI strings in `web/src/i18n/ui.ts`; module list/EN titles in `web/src/lib/kurikulum.ts`.
+- The contact email must never appear as plain text in built HTML (check: `grep -r asyari dist`).
+- Build: `cd web && npm run build`. Hosting target: Cloudflare Pages (root `web`, output `dist`).

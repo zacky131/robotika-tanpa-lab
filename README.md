@@ -27,6 +27,7 @@ course/        Materi kursus: silabus, modul, latihan, kode
 latex/         Template LaTeX bersama (rtl.cls) — dipakai semua dokumen
 pdf/           Hasil build PDF (dibuat otomatis, jangan diedit manual)
 scripts/       Skrip build
+web/           Situs web interaktif dua bahasa (Astro) — lihat web/README.md
 ```
 
 ## Membangun PDF

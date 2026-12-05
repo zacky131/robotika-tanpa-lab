@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Lesson from '../../../layouts/Lesson.astro';
+import { langs, useT, type Lang } from '../../../i18n/ui';
+import { freeModules, moduleForLatihan, pad } from '../../../lib/kurikulum';
+import { renderLesson } from '../../../lib/markdown';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('latihan');
+  return langs.flatMap((lang) =>
+    entries
+      .filter((e) => moduleForLatihan(e.id))
+      .map((entry) => ({ params: { lang, slug: entry.id }, props: { entry } })),
+  );
+}
+
+const { entry } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const source = `course/latihan/${entry.id}/README.md`;
+const contentLang: Lang = 'id';
+const doc = await renderLesson(entry.body ?? '', { lang, source });
+
+const mod = moduleForLatihan(entry.id)!;
+const i = freeModules.indexOf(mod);
+const nextMod = freeModules[i + 1];
+const prev = { href: `/${lang}/modul/${mod.slug}/`, label: `${t('lesson.module')} ${mod.no} — ${mod.title[lang]}` };
+const next = nextMod
+  ? { href: `/${lang}/modul/${nextMod.slug}/`, label: `${t('lesson.module')} ${nextMod.no} — ${nextMod.title[lang]}` }
+  : { href: `/${lang}/#peta-belajar`, label: t('home.path.title') };
+---
+<Lesson lang={lang} doc={doc} contentLang={contentLang}
+  eyebrow={`${t('path.exercise')} ${pad(mod.no)} · ${t('lesson.exercise.for')} ${t('lesson.module')} ${mod.no}`}
+  bignum={`L${mod.no}`}
+  current={{ module: mod, latihan: true }} source={source} prev={prev} next={next} />

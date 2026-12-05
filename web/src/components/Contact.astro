@@ -1,0 +1,20 @@
+---
+/**
+ * Email link that never appears as plain text in the HTML.
+ * The address is stored reversed and base64-encoded, and only assembled
+ * in the browser when someone clicks. Simple scrapers see nothing useful.
+ */
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; ghost?: boolean }
+const { lang, ghost = false } = Astro.props;
+const t = useT(lang);
+const encoded = Buffer.from('zacky131@users.noreply.github.com'.split('').reverse().join('')).toString('base64');
+---
+<div class="contact">
+  <button type="button" class:list={['btn', ghost && 'btn-ghost']} data-contact={encoded}
+          data-subject={lang === 'id' ? 'Lab Robotika Tanpa Lab' : 'Robotics Without a Lab'}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    {t('contact.button')}
+  </button>
+  <span class="contact-out" aria-live="polite"></span>
+</div>
