@@ -61,7 +61,7 @@ def generate_launch_description():
         OpaqueFunction(function=slam),
         Node(package='rviz2', executable='rviz2', output='log',
              arguments=['-d', os.path.join(paket, 'rviz', 'slam.rviz')],
-             parameters=[{'use_sim_time': ParameterValue(LaunchConfiguration('sim'),
-                                                          value_type=bool)}],
+             parameters=[{'use_sim_time': ParameterValue(
+                 LaunchConfiguration('sim'), value_type=bool)}],
              condition=IfCondition(LaunchConfiguration('rviz'))),
     ])

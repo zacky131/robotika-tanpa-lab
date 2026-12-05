@@ -24,10 +24,12 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 
 def gazebo(context):
-    # Argumen gz sim: -r = langsung jalan; -s --headless-rendering = server saja, tanpa jendela
+    # Argumen gz sim: -r = langsung jalan; -s = server saja, tanpa jendela (sensor tetap jalan).
+    # --headless-rendering hanya jika tidak ada layar (SSH); di WSL2 cara itu membuat Gazebo mati.
     opsi = '-r ' + LaunchConfiguration('dunia').perform(context)
     if LaunchConfiguration('gui').perform(context).lower() in ('false', '0'):
-        opsi = '-s --headless-rendering ' + opsi
+        layar = os.environ.get('DISPLAY') or os.environ.get('WAYLAND_DISPLAY')
+        opsi = ('-s ' if layar else '-s --headless-rendering ') + opsi
     return [IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
             get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')),

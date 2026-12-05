@@ -43,7 +43,11 @@ def siapkan(context):
     berkas_dunia = os.path.join(get_package_share_directory('rtl_dunia'), 'worlds', f'{dunia}.sdf')
     opsi_gz = f'-r {berkas_dunia}'
     if LaunchConfiguration('gui').perform(context).lower() in ('false', '0'):
-        opsi_gz = f'-s --headless-rendering {opsi_gz}'
+        # Tanpa jendela Gazebo. --headless-rendering (EGL) hanya jika tidak ada layar sama sekali
+        # (misalnya lewat SSH): di WSL2 cara itu gagal membuka /dev/dri dan Gazebo mati begitu
+        # sensor mulai. Jika ada layar (termasuk WSLg), -s saja: sensor digambar tanpa jendela.
+        layar = os.environ.get('DISPLAY') or os.environ.get('WAYLAND_DISPLAY')
+        opsi_gz = f"-s {'' if layar else '--headless-rendering '}{opsi_gz}"
 
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
