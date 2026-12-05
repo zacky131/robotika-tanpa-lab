@@ -11,7 +11,7 @@ const t = useT(lang);
     <div>
       <a class="logo" href={`/${lang}/`}><Logo /><span>{t('site.name')}</span></a>
       <p>{t('footer.made')}</p>
-      <p class="mono" style="font-size:.8rem">{t('footer.license')}</p>
+      <p class="mono" style="font-size:.8rem">© {new Date().getFullYear()} Lemurion Robotics · {t('footer.license')}</p>
     </div>
     <div>
       <h2>{t('nav.course')}</h2>

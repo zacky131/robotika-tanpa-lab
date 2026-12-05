@@ -11,7 +11,7 @@ const path = Astro.url.pathname;
   <div class="wrap">
     <a class="logo" href={`/${lang}/`}>
       <Logo />
-      <span class="logo-text">{t('site.name')}<small>ROS 2 · Gazebo · AI</small></span>
+      <span class="logo-text">{t('site.name')}<small>{t('site.by')}</small></span>
     </a>
 
     <nav class="nav" id="site-nav" aria-label={lang === 'id' ? 'Utama' : 'Main'}>

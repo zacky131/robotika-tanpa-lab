@@ -30,5 +30,6 @@ This repo holds the README, syllabus, Modul 0–2 with exercises and solutions,
   source); never copy lesson text into `web/`. Rendering: `web/src/lib/markdown.ts`
   (own unified pipeline, not Astro's markdown processor).
 - UI strings in `web/src/i18n/ui.ts`; module list/EN titles in `web/src/lib/kurikulum.ts`.
-- The contact email must never appear as plain text in built HTML (check: `grep -r asyari dist`).
+- Site brand is **Lemurion Edubot** (by Lemurion Robotics); "Lab Robotika Tanpa Lab" is the course name.
+- Contact on the site is LinkedIn only — never put an email address on the site (spam).
 - Build: `cd web && npm run build`. Hosting target: Cloudflare Pages (root `web`, output `dist`).

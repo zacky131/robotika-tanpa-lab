@@ -1,4 +1,4 @@
-# Situs web — Lab Robotika Tanpa Lab
+# Situs web — Lemurion Edubot
 
 Versi web interaktif dari materi gratis (Modul 0–2), dua bahasa: Indonesia (`/id/`) dan
 Inggris (`/en/`). Dibangun dengan [Astro](https://astro.build) sebagai situs statis.
@@ -34,7 +34,8 @@ menjadi kotak tips/peringatan, dan blok kode diberi tombol salin.
 
 ## Catatan
 
-- Alamat email tidak pernah tertulis polos di HTML (`src/components/Contact.astro`).
+- Nama situs: **Lemurion Edubot** (produk Lemurion Robotics). "Lab Robotika Tanpa Lab" adalah nama kursusnya.
+- Kontak hanya lewat LinkedIn (`src/components/Contact.astro`), tanpa email, agar tidak banjir spam.
 - Progres "modul selesai" hanya disimpan di browser pengguna (`localStorage`), tanpa login.
 - Gambar robot di beranda digambar dari ukuran di
   `robotika-tanpa-lab-hardware/mekanik/sarang_lebah/desain.py`.

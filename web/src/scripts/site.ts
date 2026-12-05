@@ -1,5 +1,5 @@
 // Small progressive enhancements. The site works without JavaScript;
-// these only add convenience (copy buttons, theme, progress, email reveal).
+// these only add convenience (copy buttons, theme, progress).
 
 const root = document.documentElement;
 
@@ -37,21 +37,6 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy-btn]').forEach((btn) =>
       btn.classList.add('ok');
       setTimeout(() => { btn.textContent = copyLabel; btn.classList.remove('ok'); }, 1600);
     } catch { /* clipboard blocked: user can still select the text */ }
-  });
-});
-
-// ---------- email reveal (address is never in the HTML as text) ----------
-document.querySelectorAll<HTMLButtonElement>('[data-contact]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const addr = atob(btn.dataset.contact!).split('').reverse().join('');
-    const out = btn.parentElement?.querySelector('.contact-out');
-    if (out && !out.textContent) {
-      const a = document.createElement('a');
-      a.href = `mailto:${addr}`;
-      a.textContent = addr;
-      out.append(a);
-    }
-    location.href = `mailto:${addr}?subject=${encodeURIComponent(btn.dataset.subject ?? '')}`;
   });
 });
 

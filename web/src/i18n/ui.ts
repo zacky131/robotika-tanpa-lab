@@ -5,10 +5,11 @@ export const defaultLang: Lang = 'id';
 
 export const ui = {
   id: {
-    'site.name': 'Lab Robotika Tanpa Lab',
+    'site.name': 'Lemurion Edubot',
+    'site.by': 'oleh Lemurion Robotics',
     'site.tagline': 'Belajar robotika otonom tanpa perlu lab mahal',
     'site.description':
-      'Kursus robotika & ROS 2 berbahasa Indonesia berbasis simulasi. Cukup laptop biasa — tanpa GPU khusus, tanpa robot fisik.',
+      'Lemurion Edubot: kursus robotika & ROS 2 berbahasa Indonesia berbasis simulasi. Cukup laptop biasa — tanpa GPU khusus, tanpa robot fisik.',
     'nav.skip': 'Lompat ke isi',
     'nav.course': 'Kursus',
     'nav.programs': 'Program',
@@ -51,13 +52,12 @@ export const ui = {
     'home.programs.3.how': 'Online-first, pendampingan',
     'home.about.title': 'Pengajar',
     'home.about.bio':
-      'Peneliti PhD IT Convergence (Kumoh National Institute of Technology, Korea), dosen Universitas Darma Persada, sebelumnya dosen Automotive & Robotics Engineering di Binus.',
+      "Peneliti PhD Robot dan AI (Kumoh National Institute of Technology, Korea), sebelumnya dosen Automotive & Robotics Engineering di Binus.",
     'home.contact.title': 'Ingin ikut kursus lengkap atau membawa program ini ke kampus/sekolahmu?',
     'home.contact.lead':
       'Modul 3–11 dan proyek akhir tersedia untuk peserta terdaftar. Hubungi kami untuk info pendaftaran.',
 
-    'contact.button': 'Kirim email',
-    'contact.reveal': 'Tampilkan alamat email',
+    'contact.button': 'Hubungi via LinkedIn',
 
     'path.stage.1': 'Fondasi',
     'path.stage.2': 'Membangun robot',
@@ -89,16 +89,17 @@ export const ui = {
     'footer.license':
       'Materi pelajaran: CC BY-NC 4.0 · Kode: MIT',
     'footer.source': 'Kode sumber di GitHub',
-    'footer.made': 'Dibuat untuk pembelajar robotika di Indonesia.',
+    'footer.made': 'Kursus Lab Robotika Tanpa Lab — dibuat untuk pembelajar robotika di Indonesia.',
     '404.title': 'Halaman tidak ditemukan',
     '404.lead': 'Robot kami tersesat. Coba kembali ke beranda.',
     '404.home': 'Ke beranda',
   },
   en: {
-    'site.name': 'Robotics Without a Lab',
+    'site.name': 'Lemurion Edubot',
+    'site.by': 'by Lemurion Robotics',
     'site.tagline': 'Learn autonomous robotics without an expensive lab',
     'site.description':
-      'A simulation-first robotics & ROS 2 course from Indonesia. An ordinary laptop is enough — no special GPU, no physical robot.',
+      'Lemurion Edubot: a simulation-first robotics & ROS 2 course from Indonesia. An ordinary laptop is enough — no special GPU, no physical robot.',
     'nav.skip': 'Skip to content',
     'nav.course': 'Course',
     'nav.programs': 'Programs',
@@ -142,13 +143,12 @@ export const ui = {
     'home.programs.3.how': 'Online-first, with mentoring',
     'home.about.title': 'Instructor',
     'home.about.bio':
-      'PhD researcher in IT Convergence (Kumoh National Institute of Technology, Korea), lecturer at Universitas Darma Persada, previously a lecturer in Automotive & Robotics Engineering at Binus.',
+      'PhD researcher in Robotics and AI (Kumoh National Institute of Technology, Korea), previously a lecturer in Automotive & Robotics Engineering at Binus.',
     'home.contact.title': 'Want the full course, or to bring this program to your campus or school?',
     'home.contact.lead':
       'Modules 3–11 and the final project are available to registered participants. Get in touch for enrolment details.',
 
-    'contact.button': 'Send an email',
-    'contact.reveal': 'Show email address',
+    'contact.button': 'Connect on LinkedIn',
 
     'path.stage.1': 'Foundations',
     'path.stage.2': 'Building the robot',
@@ -179,7 +179,7 @@ export const ui = {
 
     'footer.license': 'Lesson text: CC BY-NC 4.0 · Code: MIT',
     'footer.source': 'Source code on GitHub',
-    'footer.made': 'Made for robotics learners in Indonesia and beyond.',
+    'footer.made': 'The Robotics Without a Lab course — made for robotics learners in Indonesia and beyond.',
     '404.title': 'Page not found',
     '404.lead': 'Our robot got lost. Try heading back home.',
     '404.home': 'Go home',
