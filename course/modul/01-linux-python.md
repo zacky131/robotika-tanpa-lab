@@ -33,6 +33,8 @@ Setelah modul ini kamu bisa:
 | `grep` | Cari teks | `grep -r "Twist" ~/ros2_ws/src` |
 | `\|` (pipe) | Sambungkan output ke perintah lain | `ros2 topic list \| grep turtle` |
 
+<!-- interaktif: terminal -->
+
 > ⚠️ `rm` di Linux **tidak** memindahkan ke Recycle Bin. Berkas yang dihapus langsung hilang.
 
 ### Trik yang menghemat waktu
