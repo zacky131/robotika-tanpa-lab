@@ -26,6 +26,8 @@ Bayangkan sebuah robot kurir:
  [driver_kamera] --/image--> [pendeteksi_aruco] --/target--/
 ```
 
+<!-- interaktif: grafik-ros -->
+
 | Istilah | Arti | Analogi |
 |---|---|---|
 | **Node** | Satu program dengan satu tugas | Satu orang di sebuah tim |
@@ -68,6 +70,8 @@ ros2 topic pub --rate 1 /turtle1/cmd_vel geometry_msgs/msg/Twist \
 Kura-kura berputar membentuk lingkaran. Ini bukti bahwa teleop pun hanyalah
 *publisher* ke `/turtle1/cmd_vel`.
 
+<!-- interaktif: turtlesim -->
+
 ### Remap — mengganti nama topic tanpa mengubah kode
 
 Nama topic sebuah node bisa diganti saat dijalankan dengan `-r nama_lama:=nama_baru`.
@@ -97,6 +101,8 @@ hanya dua angka yang penting:
 - `angular.z` — kecepatan belok ke kiri (+) atau kanan (−)
 
 Pesan yang sama dipakai oleh robot beroda sungguhan dan oleh Nav2 di Modul 10.
+
+<!-- interaktif: robot-3d -->
 
 ### QoS secukupnya
 
